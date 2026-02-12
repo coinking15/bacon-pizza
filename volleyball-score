@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Volleyball Scoreboard</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+```
+body {
+font-family: 'Arial Black', Arial, sans-serif;
+background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 20px;
+}
+
+.scoreboard {
+background: #1a1a1a;
+border-radius: 20px;
+box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+padding: 30px;
+max-width: 1200px;
+width: 100%;
+margin-bottom: 30px;
+}
+
+.header {
+text-align: center;
+color: #fff;
+font-size: 2em;
+margin-bottom: 30px;
+text-transform: uppercase;
+letter-spacing: 3px;
+}
+
+.main-display {
+display: grid;
+grid-template-columns: 1fr auto 1fr;
+gap: 30px;
+align-items: center;
+margin-bottom: 30px;
+}
+
+.team {
+background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+border-radius: 15px;
+padding: 25px;
+text-align: center;
+}
+
+.team.left {
+background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+}
+
+.team.right {
+background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+}
+
+.team-name {
+color: #fff;
+font-size: 1.8em;
+margin-bottom: 15px;
+text-transform: uppercase;
+}
+
+.score {
+color: #fff;
+font-size: 6em;
+font-weight: bold;
+text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+margin: 10px 0;
+}
+
+.serve-indicator {
+color: #ffd700;
+font-size: 1.5em;
+height: 40px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-top: 10px;
+}
+
+.vs {
+color: #fff;
+font-size: 4em;
+text-align: center;
+opacity: 0.5;
+}
+
+.games-won-section {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 20px;
+margin-bottom: 30px;
+}
+
+.games-won {
+background: #2c3e50;
+border-radius: 15px;
+padding: 20px;
+text-align: center;
+}
+
+.games-label {
+color: #95a5a6;
+font-size: 1em;
+margin-bottom: 10px;
+text-transform: uppercase;
+letter-spacing: 2px;
+}
+
+.games-count {
+color: #fff;
+font-size: 3em;
+font-weight: bold;
+}
+
+.serve-counter-section {
+background: #34495e;
+border-radius: 15px;
+padding: 25px;
+margin-bottom: 30px;
+}
+
+.serve-counter-header {
+color: #95a5a6;
+font-size: 1.2em;
+text-align: center;
+margin-bottom: 15px;
+text-transform: uppercase;
+letter-spacing: 2px;
+}
+
+.serve-counter-display {
+display: grid;
+grid-template-columns: 1fr auto 1fr;
+gap: 20px;
+align-items: center;
+}
+
+.serve-count {
+text-align: center;
+}
+
+.serve-count-label {
+color: #95a5a6;
+font-size: 0.9em;
+margin-bottom: 5px;
+}
+
+.serve-count-number {
+color: #fff;
+font-size: 3em;
+font-weight: bold;
+transition: all 0.3s ease;
+}
+
+.serve-count-number.rotate-alert {
+color: #ffd700;
+text-shadow: 0 0 20px #ffd700;
+animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+0%, 100% {
+transform: scale(1);
+opacity: 1;
+}
+50% {
+transform: scale(1.1);
+opacity: 0.8;
+}
+}
+
+.score-controls-inline {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 20px;
+margin-top: 20px;
+margin-bottom: 30px;
+}
+
+.inline-control-group {
+display: flex;
+gap: 10px;
+justify-content: center;
+}
+
+.inline-control-group button {
+flex: 1;
+max-width: 200px;
+}
+
+.inline-control-group .small-btn {
+flex: 0;
+max-width: 80px;
+}
+
+.serve-divider {
+color: #7f8c8d;
+font-size: 2em;
+}
+
+.controls {
+background: #2c3e50;
+border-radius: 20px;
+padding: 30px;
+max-width: 1200px;
+width: 100%;
+}
+
+.control-section {
+margin-bottom: 25px;
+}
+
+.control-section:last-child {
+margin-bottom: 0;
+}
+
+.control-header {
+color: #95a5a6;
+font-size: 1.1em;
+margin-bottom: 15px;
+text-transform: uppercase;
+letter-spacing: 2px;
+}
+
+.button-group {
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+button {
+background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+color: white;
+border: none;
+padding: 15px 30px;
+font-size: 1.1em;
+font-weight: bold;
+border-radius: 10px;
+cursor: pointer;
+transition: all 0.3s ease;
+text-transform: uppercase;
+letter-spacing: 1px;
+flex: 1;
+min-width: 150px;
+}
+
+button:hover {
+transform: translateY(-2px);
+box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+}
+
+button:active {
+transform: translateY(0);
+}
+
+.red-btn {
+background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.red-btn:hover {
+box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+.green-btn {
+background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+}
+
+.green-btn:hover {
+box-shadow: 0 5px 15px rgba(26, 188, 156, 0.4);
+}
+
+.reset-btn {
+background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+}
+
+.reset-btn:hover {
+box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+}
+
+.small-btn {
+min-width: 100px;
+padding: 10px 20px;
+font-size: 0.9em;
+}
+
+@media (max-width: 768px) {
+.header {
+font-size: 1.5em;
+}
+
+.team-name {
+font-size: 1.3em;
+}
+
+.score {
+font-size: 4em;
+}
+
+.vs {
+font-size: 2.5em;
+}
+
+.games-count {
+font-size: 2em;
+}
+
+.serve-count-number {
+font-size: 2em;
+}
+
+button {
+min-width: 120px;
+padding: 12px 20px;
+font-size: 1em;
+}
+}
+
+/* Modal styles */
+.modal {
+display: none;
+position: fixed;
+z-index: 1000;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.8);
+align-items: center;
+justify-content: center;
+}
+
+.modal.active {
+display: flex;
+}
+
+.modal-content {
+background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+padding: 40px;
+border-radius: 20px;
+text-align: center;
+max-width: 500px;
+box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+color: #fff;
+font-size: 2em;
+margin-bottom: 30px;
+text-transform: uppercase;
+letter-spacing: 2px;
+}
+
+.modal-buttons {
+display: flex;
+gap: 20px;
+justify-content: center;
+}
+
+.modal-button {
+padding: 20px 40px;
+font-size: 1.3em;
+min-width: 180px;
+}
+
+input[type="text"] {
+font-family: 'Arial Black', Arial, sans-serif;
+}
+
+label {
+text-transform: uppercase;
+letter-spacing: 1px;
+font-weight: bold;
+}
+</style>
+```
+
+</head>
+<body>
+<!-- Initial Setup Modal -->
+<div class="modal active" id="setupModal">
+<div class="modal-content">
+<div class="modal-header" id="setupHeader">Enter Team Names</div>
+<div id="nameInputSection">
+<div style="margin-bottom: 20px;">
+<label style="color: #e74c3c; display: block; margin-bottom: 10px; font-size: 1.2em;">Team 1 Name:</label>
+<input type="text" id="team1NameInput" placeholder="Team 1" style="width: 100%; padding: 15px; font-size: 1.1em; border-radius: 10px; border: none;">
+</div>
+<div style="margin-bottom: 20px;">
+<label style="color: #1abc9c; display: block; margin-bottom: 10px; font-size: 1.2em;">Team 2 Name:</label>
+<input type="text" id="team2NameInput" placeholder="Team 2" style="width: 100%; padding: 15px; font-size: 1.1em; border-radius: 10px; border: none;">
+</div>
+<button onclick="saveTeamNames()" style="width: 100%; padding: 20px; font-size: 1.3em;">Continue</button>
+</div>
+<div id="serveSelectSection" style="display: none;">
+<div class="modal-buttons">
+<button class="red-btn modal-button" onclick="setInitialServer(1)" id="serveBtn1">Team 1</button>
+<button class="green-btn modal-button" onclick="setInitialServer(2)" id="serveBtn2">Team 2</button>
+</div>
+</div>
+</div>
+</div>
+
+```
+<!-- Rotation Warning Modal -->
+<div class="modal" id="rotationModal">
+<div class="modal-content">
+<div class="modal-header" style="color: #f39c12; font-size: 2.5em;">⚠ ROTATION REQUIRED ⚠</div>
+<div style="color: #fff; font-size: 1.5em; margin: 20px 0; text-align: center;" id="rotationTeamMessage">
+Team must rotate!
+</div>
+<button class="reset-btn" onclick="closeRotationModal()" style="width: 100%; padding: 20px; font-size: 1.3em;">
+Reset Serve Count & Continue
+</button>
+</div>
+</div>
+
+<div class="scoreboard">
+<div class="header">Volleyball Scoreboard</div>
+
+<div class="main-display">
+<div class="team left" id="team1">
+<div class="team-name" id="team1Name">Team 1</div>
+<div class="score" id="score1">0</div>
+<div class="serve-indicator" id="serve1">●</div>
+</div>
+
+<div class="vs">VS</div>
+
+<div class="team right" id="team2">
+<div class="team-name" id="team2Name">Team 2</div>
+<div class="score" id="score2">0</div>
+<div class="serve-indicator" id="serve2"></div>
+</div>
+</div>
+
+<div class="score-controls-inline">
+<div class="inline-control-group">
+<button class="red-btn" onclick="addScore(1)">Team 1 +1</button>
+<button class="red-btn small-btn" onclick="subtractScore(1)">-1</button>
+</div>
+<div class="inline-control-group">
+<button class="green-btn" onclick="addScore(2)">Team 2 +1</button>
+<button class="green-btn small-btn" onclick="subtractScore(2)">-1</button>
+</div>
+</div>
+
+<div class="games-won-section">
+<div class="games-won">
+<div class="games-label">Games Won - Team 1</div>
+<div class="games-count" id="games1">0</div>
+</div>
+<div class="games-won">
+<div class="games-label">Games Won - Team 2</div>
+<div class="games-count" id="games2">0</div>
+</div>
+</div>
+
+<div class="serve-counter-section">
+<div class="serve-counter-header">Consecutive Serves (Rotation Counter)</div>
+<div class="serve-counter-display">
+<div class="serve-count">
+<div class="serve-count-label">Team 1</div>
+<div class="serve-count-number" id="serveCount1">0</div>
+</div>
+<div class="serve-divider">|</div>
+<div class="serve-count">
+<div class="serve-count-label">Team 2</div>
+<div class="serve-count-number" id="serveCount2">0</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="controls">
+<div class="control-section">
+<div class="control-header">Serve Controls</div>
+<div class="button-group">
+<button class="red-btn" onclick="addServe(1)">Team 1 Serve +1</button>
+<button class="green-btn" onclick="addServe(2)">Team 2 Serve +1</button>
+<button onclick="resetServeCount()">Reset Serve Count</button>
+</div>
+</div>
+
+<div class="control-section">
+<div class="control-header">Games Won</div>
+<div class="button-group">
+<button class="red-btn" onclick="addGame(1)">Team 1 Game +1</button>
+<button class="red-btn small-btn" onclick="subtractGame(1)">Team 1 -1</button>
+<button class="green-btn" onclick="addGame(2)">Team 2 Game +1</button>
+<button class="green-btn small-btn" onclick="subtractGame(2)">Team 2 -1</button>
+</div>
+</div>
+
+<div class="control-section">
+<div class="control-header">Reset Controls</div>
+<div class="button-group">
+<button class="reset-btn" onclick="resetScore()">Reset Score</button>
+<button class="reset-btn" onclick="resetGames()">Reset Games & Team Names</button>
+<button class="reset-btn" onclick="resetAll()">Reset Everything</button>
+</div>
+</div>
+</div>
+
+<script>
+let score1 = 0;
+let score2 = 0;
+let games1 = 0;
+let games2 = 0;
+let serveCount1 = 0;
+let serveCount2 = 0;
+let currentServer = 1; // 1 for Team 1, 2 for Team 2
+let teamsSwapped = false; // Track if teams are on swapped sides
+
+function saveTeamNames() {
+const team1Name = document.getElementById('team1NameInput').value.trim() || 'Team 1';
+const team2Name = document.getElementById('team2NameInput').value.trim() || 'Team 2';
+
+document.getElementById('team1Name').textContent = team1Name;
+document.getElementById('team2Name').textContent = team2Name;
+
+// Update serve button labels
+document.getElementById('serveBtn1').textContent = team1Name;
+document.getElementById('serveBtn2').textContent = team2Name;
+
+// Show serve selection section
+document.getElementById('nameInputSection').style.display = 'none';
+document.getElementById('serveSelectSection').style.display = 'block';
+document.getElementById('setupHeader').textContent = 'Who Serves First?';
+}
+
+function setInitialServer(team) {
+currentServer = team;
+document.getElementById('setupModal').classList.remove('active');
+updateDisplay();
+}
+
+function showSetupModal() {
+// Reset modal to show team name inputs
+document.getElementById('nameInputSection').style.display = 'block';
+document.getElementById('serveSelectSection').style.display = 'none';
+document.getElementById('setupHeader').textContent = 'Enter Team Names';
+
+// Pre-fill with current team names
+document.getElementById('team1NameInput').value = document.getElementById('team1Name').textContent;
+document.getElementById('team2NameInput').value = document.getElementById('team2Name').textContent;
+
+document.getElementById('setupModal').classList.add('active');
+}
+
+function showServeSelectionOnly() {
+// Skip team name input, go straight to serve selection
+const team1Name = document.getElementById('team1Name').textContent;
+const team2Name = document.getElementById('team2Name').textContent;
+
+// Update serve button labels
+document.getElementById('serveBtn1').textContent = team1Name;
+document.getElementById('serveBtn2').textContent = team2Name;
+
+// Show only serve selection
+document.getElementById('nameInputSection').style.display = 'none';
+document.getElementById('serveSelectSection').style.display = 'block';
+document.getElementById('setupHeader').textContent = 'Who Serves First?';
+document.getElementById('setupModal').classList.add('active');
+}
+
+function swapTeamSides() {
+teamsSwapped = !teamsSwapped;
+const mainDisplay = document.querySelector('.main-display');
+const team1Element = document.getElementById('team1');
+const team2Element = document.getElementById('team2');
+const vsElement = document.querySelector('.vs');
+
+if (teamsSwapped) {
+// Move Team 2 to the left, Team 1 to the right
+mainDisplay.innerHTML = '';
+mainDisplay.appendChild(team2Element);
+mainDisplay.appendChild(vsElement);
+mainDisplay.appendChild(team1Element);
+
+// Update classes
+team2Element.classList.remove('right');
+team2Element.classList.add('left');
+team1Element.classList.remove('left');
+team1Element.classList.add('right');
+} else {
+// Move Team 1 to the left, Team 2 to the right (original order)
+mainDisplay.innerHTML = '';
+mainDisplay.appendChild(team1Element);
+mainDisplay.appendChild(vsElement);
+mainDisplay.appendChild(team2Element);
+
+// Update classes
+team1Element.classList.remove('right');
+team1Element.classList.add('left');
+team2Element.classList.remove('right');
+team2Element.classList.add('right');
+}
+}
+
+function updateDisplay() {
+document.getElementById('score1').textContent = score1;
+document.getElementById('score2').textContent = score2;
+document.getElementById('games1').textContent = games1;
+document.getElementById('games2').textContent = games2;
+document.getElementById('serveCount1').textContent = serveCount1;
+document.getElementById('serveCount2').textContent = serveCount2;
+
+// Update serve indicators
+document.getElementById('serve1').textContent = currentServer === 1 ? '● SERVING' : '';
+document.getElementById('serve2').textContent = currentServer === 2 ? '● SERVING' : '';
+
+// Check for rotation alerts (5 serves)
+const serveCount1Element = document.getElementById('serveCount1');
+const serveCount2Element = document.getElementById('serveCount2');
+
+// Remove previous alerts
+serveCount1Element.classList.remove('rotate-alert');
+serveCount2Element.classList.remove('rotate-alert');
+
+// Check if either team has 5 serves and show modal
+if (serveCount1 >= 5) {
+serveCount1Element.classList.add('rotate-alert');
+showRotationModal(1);
+} else if (serveCount2 >= 5) {
+serveCount2Element.classList.add('rotate-alert');
+showRotationModal(2);
+}
+}
+
+function showRotationModal(team) {
+const teamName = document.getElementById(`team${team}Name`).textContent;
+document.getElementById('rotationTeamMessage').textContent =
+`${teamName} has served 5 times - MUST ROTATE!`;
+document.getElementById('rotationModal').classList.add('active');
+}
+
+function closeRotationModal() {
+document.getElementById('rotationModal').classList.remove('active');
+resetServeCount();
+}
+
+function addScore(team) {
+if (team === 1) {
+score1++;
+// Auto-reset: if Team 1 scores, they get/keep the serve
+if (currentServer !== 1) {
+// Team 1 scored on Team 2's serve - switch serve but don't count it yet
+currentServer = 1;
+serveCount1 = 0; // Start at 0, will increment on their first actual serve
+serveCount2 = 0; // Reset opponent's serve count
+} else {
+// Team 1 scored on their own serve - increment their count
+serveCount1++;
+}
+} else {
+score2++;
+// Auto-reset: if Team 2 scores, they get/keep the serve
+if (currentServer !== 2) {
+// Team 2 scored on Team 1's serve - switch serve but don't count it yet
+currentServer = 2;
+serveCount1 = 0; // Reset opponent's serve count
+serveCount2 = 0; // Start at 0, will increment on their first actual serve
+} else {
+// Team 2 scored on their own serve - increment their count
+serveCount2++;
+}
+}
+updateDisplay();
+}
+
+function subtractScore(team) {
+if (team === 1 && score1 > 0) {
+score1--;
+} else if (team === 2 && score2 > 0) {
+score2--;
+}
+updateDisplay();
+}
+
+function addServe(team) {
+if (team === 1) {
+serveCount1++;
+} else {
+serveCount2++;
+}
+updateDisplay();
+}
+
+function resetServeCount() {
+serveCount1 = 0;
+serveCount2 = 0;
+updateDisplay();
+}
+
+function addGame(team) {
+if (team === 1) {
+games1++;
+} else {
+games2++;
+}
+
+// Reset game scores
+score1 = 0;
+score2 = 0;
+serveCount1 = 0;
+serveCount2 = 0;
+
+// Swap team sides for the new game
+swapTeamSides();
+
+// Show only serve selection (team names stay the same)
+showServeSelectionOnly();
+
+updateDisplay();
+}
+
+function subtractGame(team) {
+if (team === 1 && games1 > 0) {
+games1--;
+} else if (team === 2 && games2 > 0) {
+games2--;
+}
+updateDisplay();
+}
+
+function resetScore() {
+score1 = 0;
+score2 = 0;
+serveCount1 = 0;
+serveCount2 = 0;
+updateDisplay();
+}
+
+function resetGames() {
+games1 = 0;
+games2 = 0;
+score1 = 0;
+score2 = 0;
+serveCount1 = 0;
+serveCount2 = 0;
+
+// Reset teams to original sides if they're swapped
+if (teamsSwapped) {
+swapTeamSides();
+}
+
+// Show full setup modal (team names + serve selection)
+showSetupModal();
+updateDisplay();
+}
+
+function resetAll() {
+score1 = 0;
+score2 = 0;
+games1 = 0;
+games2 = 0;
+serveCount1 = 0;
+serveCount2 = 0;
+
+// Reset teams to original sides if they're swapped
+if (teamsSwapped) {
+swapTeamSides();
+}
+
+// Show full setup modal (team names + serve selection)
+showSetupModal();
+updateDisplay();
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(event) {
+if (event.key === 'q' || event.key === 'Q') {
+addScore(1);
+} else if (event.key === 'w' || event.key === 'W') {
+addScore(2);
+} else if (event.key === 'r' || event.key === 'R') {
+resetScore();
+}
+});
+
+// Initialize display
+updateDisplay();
+</script>
+```
+
+</body>
+</html>
